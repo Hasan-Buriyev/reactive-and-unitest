@@ -1,0 +1,104 @@
+databaseChangeLog:
+  - preConditions:
+      - dbms:
+          type: oracle
+
+  - changeSet:
+      id: 003-answers
+      author: buriyevhasan
+      changes:
+        - createTable:
+            tableName: answers
+            remarks: "Savol javoblari"
+            columns:
+              - column:
+                  name: id
+                  type: NUMBER(19)
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: test_id
+                  type: NUMBER(19)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: question_id
+                  type: NUMBER(19)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: text
+                  type: CLOB
+                  constraints:
+                    nullable: false
+              - column:
+                  name: correct
+                  type: NUMBER(1)
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP(6)
+                  defaultValueComputed: SYSTIMESTAMP
+                  constraints:
+                    nullable: false
+
+        # CHECK constraint — YAML change type o'rniga aniq SQL
+        - sql:
+            splitStatements: false
+            stripComments: true
+            sql: |
+              ALTER TABLE answers
+                ADD CONSTRAINT ck_answers_correct_01
+                CHECK (correct IN (0,1))
+
+        - addForeignKeyConstraint:
+            baseTableName: answers
+            baseColumnNames: test_id
+            constraintName: fk_answers_test
+            referencedTableName: tests
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - addForeignKeyConstraint:
+            baseTableName: answers
+            baseColumnNames: question_id
+            constraintName: fk_answers_question
+            referencedTableName: questions
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - createIndex:
+            tableName: answers
+            indexName: idx_answers_test_id
+            columns:
+              - column: { name: test_id }
+
+        - createIndex:
+            tableName: answers
+            indexName: idx_answers_question_id
+            columns:
+              - column: { name: question_id }
+
+      rollback:
+        - dropIndex:
+            tableName: answers
+            indexName: idx_answers_question_id
+        - dropIndex:
+            tableName: answers
+            indexName: idx_answers_test_id
+        - dropForeignKeyConstraint:
+            baseTableName: answers
+            constraintName: fk_answers_question
+        - dropForeignKeyConstraint:
+            baseTableName: answers
+            constraintName: fk_answers_test
+        # dropCheckConstraint o'rniga SQL bilan olib tashlaymiz
+        - sql:
+            sql: ALTER TABLE answers DROP CONSTRAINT ck_answers_correct_01
+        - dropTable:
+            tableName: answers
+            cascadeConstraints: true

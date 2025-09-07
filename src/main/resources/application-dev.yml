@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: Reactive Java Test
+  main:
+    web-application-type: reactive
+  r2dbc:
+    url: r2dbc:oracle://localhost:1521/XEPDB1
+    username: REACTIVE
+    password: root123
+
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: jdbc:oracle:thin:@localhost:1521/XEPDB1
+    username: REACTIVE
+    password: root123
+
+  liquibase:
+    change-log: classpath:db/changelog-master.xml
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      username: alien      # ACL (Redis 6+)
+      password: root123
+      database: 7
+      client-type: lettuce

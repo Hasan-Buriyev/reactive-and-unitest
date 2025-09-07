@@ -1,4 +1,4 @@
-package oss.com.reacat_and_unitest;
+package oss.com.react_and_unitest;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

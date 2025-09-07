@@ -1,0 +1,15 @@
+version: "3.9"
+services:
+  redis:
+    image: redis:7.4
+    container_name: redis
+    command: ["redis-server",
+              "--databases","16",
+              "--user","default","off",
+              "--user","alien","on",">root123","~*","+@all"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+volumes:
+  redis_data:

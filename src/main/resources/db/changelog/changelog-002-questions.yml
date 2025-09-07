@@ -1,0 +1,58 @@
+databaseChangeLog:
+  - preConditions:
+      - dbms:
+          type: oracle
+
+  - changeSet:
+      id: 002-questions
+      author: buriyevhasan
+      changes:
+        - createTable:
+            tableName: questions
+            remarks: "Test savollari"
+            columns:
+              - column:
+                  name: id
+                  type: NUMBER(19)
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: test_id
+                  type: NUMBER(19)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: text
+                  type: CLOB
+                  constraints:
+                    nullable: false
+              - column:
+                  name: order_no
+                  type: NUMBER(10)
+
+        - addForeignKeyConstraint:
+            baseTableName: questions
+            baseColumnNames: test_id
+            constraintName: fk_questions_test
+            referencedTableName: tests
+            referencedColumnNames: id
+            onDelete: CASCADE
+
+        - createIndex:
+            tableName: questions
+            indexName: idx_questions_test_id
+            columns:
+              - column:
+                  name: test_id
+      rollback:
+        - dropIndex:
+            tableName: questions
+            indexName: idx_questions_test_id
+        - dropForeignKeyConstraint:
+            baseTableName: questions
+            constraintName: fk_questions_test
+        - dropTable:
+            tableName: questions
+            cascadeConstraints: true

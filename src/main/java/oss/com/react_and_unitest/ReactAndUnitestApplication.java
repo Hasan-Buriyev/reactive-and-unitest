@@ -1,13 +1,13 @@
-package oss.com.reacat_and_unitest;
+package oss.com.react_and_unitest;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ReacatAndUnitestApplication {
+public class ReactAndUnitestApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(ReacatAndUnitestApplication.class, args);
+        SpringApplication.run(ReactAndUnitestApplication.class, args);
     }
 
 }

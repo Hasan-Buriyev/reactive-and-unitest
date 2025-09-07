@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - preConditions:
+      - dbms:
+          type: oracle
+
+  - include: { file: changelog/changelog-001-tests.yml,     relativeToChangelogFile: true }
+  - include: { file: changelog/changelog-002-questions.yml, relativeToChangelogFile: true }
+  - include: { file: changelog/changelog-003-answers.yml,   relativeToChangelogFile: true }

@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: Reactive Java Test
+  profiles:
+    active: local

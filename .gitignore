@@ -38,3 +38,5 @@ out/
 /gradle/wrapper/gradle-wrapper.properties
 /gradlew
 /gradlew.bat
+/src/main/java/oss/com/reacat_and_unitest/test/
+/src/main/java/oss/com/react_and_unitest/test/

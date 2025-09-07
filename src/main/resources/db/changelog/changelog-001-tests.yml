@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - preConditions:
+      - dbms:
+          type: oracle
+
+  - changeSet:
+      id: 001-tests
+      author: buriyevhasan
+      changes:
+        - createTable:
+            tableName: tests
+            remarks: "Asosiy test"
+            columns:
+              - column:
+                  name: id
+                  type: NUMBER(19)
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR2(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: CLOB
+              - column:
+                  name: created_at
+                  type: TIMESTAMP(6)
+                  defaultValueComputed: SYSTIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP(6)
+      rollback:
+        - dropTable:
+            tableName: tests
+            cascadeConstraints: true
